@@ -4,7 +4,7 @@ import {
   DisclosurePanel,
 } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import { ToggleButton } from "../ThemeToggleButton/ToggleButton";
+import { ThemeToggleButton } from "../ThemeToggleButton/ThemeToggleButton";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { LanguagesIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { translations } from "@/lib/translations";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -77,7 +76,7 @@ export default function Navbar({ lang, setLang, translations }) {
             </div>
           </div>
           <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
-            <ToggleButton lang={lang} translations={translations} />
+            <ThemeToggleButton lang={lang} translations={translations} />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button

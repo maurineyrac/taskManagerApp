@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/context/ThemeProvider";
 
-export function ToggleButton({ lang, translations }) {
+export function ThemeToggleButton({ lang, translations }) {
   const { setTheme } = useTheme();
   const translationLang = translations[lang];
   return (

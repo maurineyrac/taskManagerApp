@@ -4,14 +4,11 @@ import { Input } from "@/components/ui/input";
 import List from "@/components/List/List";
 import { Plus } from "lucide-react";
 
-
-export default function Lists({ lang , translations}) {
-
+export default function Lists({ lang, translations }) {
   const [lists, setLists] = useState(() => {
     const stored = localStorage.getItem("boardLists");
     return stored ? JSON.parse(stored) : [];
   });
-  console.log(lists)
   const [listName, setListName] = useState("");
   const translateLang = translations[lang];
 
@@ -46,7 +43,9 @@ export default function Lists({ lang , translations}) {
           value={listName}
           onChange={(e) => setListName(e.target.value)}
         />
-        <Button onClick={addList}><Plus size={16} className="mr-1" /> {translateLang.addList}</Button>
+        <Button onClick={addList}>
+          <Plus size={16} className="mr-1" /> {translateLang.addList}
+        </Button>
       </div>
 
       <div className="flex gap-4 flex-col md:flex-row md:flex-wrap justify-start">
