@@ -39,6 +39,7 @@ export default function Lists({ lang, translations }) {
       <h1 className="text-xl font-bold mb-4">{translateLang.dashboard}</h1>
       <div className="flex gap-2 mb-4">
         <Input
+          name ="listName"
           placeholder={translateLang.placeholderList}
           value={listName}
           onChange={(e) => setListName(e.target.value)}
@@ -48,7 +49,7 @@ export default function Lists({ lang, translations }) {
         </Button>
       </div>
 
-      <div className="flex gap-4 flex-col md:flex-row md:flex-wrap justify-start">
+      <div className="flex gap-4 flex-col md:flex-row md:flex-wrap md:justify-start items-center">
         {lists.map((list) => (
           <List
             lang={lang}

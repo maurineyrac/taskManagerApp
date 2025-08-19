@@ -1,11 +1,19 @@
 import { ThemeProvider } from "./context/ThemeProvider";
 import Navbar from "./components/Navbar/Navbar";
-import { useState } from "react";
+import { use, useEffect, useState } from "react";
 import { translations } from "./lib/translations";
 import Board from "./pages/Board/Board";
 
 function App() {
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(() => {
+    const savedLang = localStorage.getItem("appLang");
+    return savedLang ? JSON.parse(savedLang) : "en";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("appLang", JSON.stringify(lang));
+  }, [lang]);
+
   return (
     <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
       <>
